@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://jjnacs273m46"]
+
+[ext_resource type="PackedScene" uid="uid://cesjmlgt423k8" path="res://tilemap.tscn" id="1_0hol4"]
+[ext_resource type="PackedScene" uid="uid://bmvuy3nvlcwh1" path="res://enemy_with_bomb.tscn" id="3_epypp"]
+[ext_resource type="PackedScene" uid="uid://c4hfs881ev2tt" path="res://player.tscn" id="3_kdubu"]
+[ext_resource type="PackedScene" uid="uid://dhnxmlvifkyvg" path="res://normal_enemy.tscn" id="4_0hol4"]
+
+[sub_resource type="GDScript" id="GDScript_0hol4"]
+script/source = "extends Node2D
+
+
+@onready var button = $CanvasLayer/Button
+
+func _ready() -> void:
+	button.visible = false 
+	button.disabled = true
+
+func show_Button():  
+	button.visible = true
+	button.disabled = false
+	
+func _on_button_pressed() -> void:
+	get_tree().reload_current_scene()
+"
+
+[node name="Node2D" type="Node2D" unique_id=900379504]
+script = SubResource("GDScript_0hol4")
+
+[node name="tile_map" parent="." unique_id=2032792475 instance=ExtResource("1_0hol4")]
+position = Vector2(1, -1)
+
+[node name="player" parent="." unique_id=1445843355 instance=ExtResource("3_kdubu")]
+position = Vector2(-53, 304)
+
+[node name="normal_enemy" parent="." unique_id=778612854 instance=ExtResource("4_0hol4")]
+position = Vector2(270, 292)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2039674241]
+
+[node name="Button" type="Button" parent="CanvasLayer" unique_id=334045704]
+offset_left = 334.0
+offset_top = 248.0
+offset_right = 399.0
+offset_bottom = 279.0
+text = "Restart"
+
+[node name="enemy_withBomb" parent="." unique_id=286152230 groups=["enemies"] instance=ExtResource("3_epypp")]
+position = Vector2(373, 188)
+
+[node name="normal_enemy2" parent="." unique_id=1578885651 instance=ExtResource("4_0hol4")]
+position = Vector2(465, 291)
+
+[connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_button_pressed"]
